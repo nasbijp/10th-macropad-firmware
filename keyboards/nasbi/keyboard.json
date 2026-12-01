@@ -1,1 +1,103 @@
-{"manufacturer": "nasbi_jp", "keyboard_name": "pj_nasbi_10th", "maintainer": "nasbi_jp", "bootloader": "rp2040", "features": {"bootmagic": true, "extrakey": true, "mousekey": true, "nkro": true, "encoder": true}, "matrix_pins": {"direct": [["GP29", "GP28", "GP27", "GP26", "GP8", "GP7"], [null, null, null, null, null, null]]}, "processor": "RP2040", "url": "https://example.com", "usb": {"device_version": "0.0.1", "pid": "0x0000", "vid": "0xFEED"}, "layouts": {"LAYOUT": {"layout": [{"matrix": [0, 0], "x": 0, "y": 0}, {"matrix": [0, 1], "x": 1, "y": 0}, {"matrix": [0, 2], "x": 2, "y": 0}, {"matrix": [0, 3], "x": 0, "y": 1}, {"matrix": [0, 4], "x": 1, "y": 1}, {"matrix": [0, 5], "x": 2, "y": 1}]}}, "encoder": {"rotary": [{"pin_a": "GP6", "pin_b": "GP5", "resolution": 4}]}}
+{
+	"manufacturer": "nasbi_jp",
+	"keyboard_name": "pj_nasbi_10th",
+	"maintainer": "nasbi_jp",
+	"bootloader": "rp2040",
+	"features": {
+		"bootmagic": true,
+		"extrakey": true,
+		"mousekey": true,
+		"nkro": true,
+		"encoder": true
+	},
+	"matrix_pins": {
+		"direct": [
+			[
+				"GP29",
+				"GP28",
+				"GP27",
+				"GP26",
+				"GP8",
+				"GP7"
+			],
+			[
+				null,
+				null,
+				null,
+				null,
+				null,
+				null
+			]
+		]
+	},
+	"processor": "RP2040",
+	"url": "https://example.com",
+	"usb": {
+		"device_version": "0.0.1",
+		"pid": "0x0000",
+		"vid": "0xFEED"
+	},
+	"layouts": {
+		"LAYOUT": {
+			"layout": [
+				{
+					"matrix": [
+						0,
+						0
+					],
+					"x": 0,
+					"y": 0
+				},
+				{
+					"matrix": [
+						0,
+						1
+					],
+					"x": 1,
+					"y": 0
+				},
+				{
+					"matrix": [
+						0,
+						2
+					],
+					"x": 2,
+					"y": 0
+				},
+				{
+					"matrix": [
+						0,
+						3
+					],
+					"x": 0,
+					"y": 1
+				},
+				{
+					"matrix": [
+						0,
+						4
+					],
+					"x": 1,
+					"y": 1
+				},
+				{
+					"matrix": [
+						0,
+						5
+					],
+					"x": 2,
+					"y": 1
+				}
+			]
+		}
+	},
+	"encoder": {
+		"rotary": [
+			{
+				"pin_a": "GP6",
+				"pin_b": "GP5",
+				"resolution": 4
+			}
+		]
+	}
+}

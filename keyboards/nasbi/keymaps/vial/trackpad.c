@@ -26,8 +26,24 @@ enum {
 #define GESTURE_SWIPE_MASK ((1 << GESTURE_SLOT_UP) | (1 << GESTURE_SLOT_DOWN) | \
                             (1 << GESTURE_SLOT_LEFT) | (1 << GESTURE_SLOT_RIGHT))
 
-// Initial value. 0: 0deg, 1: 90deg, 2: 180deg, 3: 270deg
-static uint8_t tp_rot = 2;
+// Rotation. 0: 0deg, 1: 90deg, 2: 180deg, 3: 270deg
+#define TP_ROT_DEFAULT 2
+static uint8_t tp_rot = TP_ROT_DEFAULT;
+
+// Persisted via eeconfig_read_user() / eeconfig_update_user() (a fixed 32-bit slot; EECONFIG_USER_DATA_SIZE must stay undefined).
+// Stored as (rotation + 1), so that 0 (an erased or never written slot) means "not set" and falls back to the default.
+static void tp_rot_load(void) {
+    uint32_t v = eeconfig_read_user();
+    tp_rot = (v >= 1 && v <= 4) ? (uint8_t)(v - 1) : TP_ROT_DEFAULT;
+}
+
+static void tp_rot_save(void) {
+    eeconfig_update_user((uint32_t)tp_rot + 1);
+}
+
+void keyboard_post_init_user(void) {
+    tp_rot_load();
+}
 
 typedef struct {
     bool     down;
@@ -50,6 +66,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     if (keycode == TP_ROT || keycode == TP_ROTR) {
         if (record->event.pressed) {
             tp_rot = (tp_rot + (keycode == TP_ROT ? 1 : 3)) & 3;
+            tp_rot_save();
         }
         return false;
     }
