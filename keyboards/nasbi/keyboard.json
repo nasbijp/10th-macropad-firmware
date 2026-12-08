@@ -12,22 +12,8 @@
 	},
 	"matrix_pins": {
 		"direct": [
-			[
-				"GP29",
-				"GP28",
-				"GP27",
-				"GP26",
-				"GP8",
-				"GP7"
-			],
-			[
-				null,
-				null,
-				null,
-				null,
-				null,
-				null
-			]
+			["GP26", "GP27", "GP28", "GP25", "GP24", "GP23"],
+			[null, null, null, null, null, null]
 		]
 	},
 	"processor": "RP2040",
@@ -94,8 +80,8 @@
 	"encoder": {
 		"rotary": [
 			{
-				"pin_a": "GP6",
-				"pin_b": "GP5",
+				"pin_a": "GP20",
+				"pin_b": "GP19",
 				"resolution": 4
 			}
 		]

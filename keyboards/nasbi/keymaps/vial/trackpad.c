@@ -27,7 +27,7 @@ enum {
                             (1 << GESTURE_SLOT_LEFT) | (1 << GESTURE_SLOT_RIGHT))
 
 // Rotation. 0: 0deg, 1: 90deg, 2: 180deg, 3: 270deg
-#define TP_ROT_DEFAULT 2
+#define TP_ROT_DEFAULT 0
 static uint8_t tp_rot = TP_ROT_DEFAULT;
 
 // Persisted via eeconfig_read_user() / eeconfig_update_user() (a fixed 32-bit slot; EECONFIG_USER_DATA_SIZE must stay undefined).
