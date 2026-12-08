@@ -49,6 +49,11 @@
 			"name": "TP逆回転",
 			"title": "Trackpad rotation (reverse)",
 			"shortName": "TP_ROTR"
+		},
+		{
+			"name": "10th",
+			"title": "Type \"10th\"",
+			"shortName": "10th"
 		}
 	]
 }

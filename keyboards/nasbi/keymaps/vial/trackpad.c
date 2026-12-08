@@ -10,8 +10,9 @@
 #define GESTURE_IDLE_MS          150   // Inactivity time after which the finger is considered lifted
 #define GESTURE_HOLD_MS          60    // Time from press to release (about what a person takes to press a key)
 
-// Custom keycodes: step the trackpad rotation to the next / previous orientation
-enum { TP_ROT = QK_KB_0, TP_ROTR = QK_KB_1 };
+// Custom keycodes: step the trackpad rotation to the next / previous orientation,
+// and type the string "10th". The order must match customKeycodes in vial.json.
+enum { TP_ROT = QK_KB_0, TP_ROTR = QK_KB_1, TYPE_10TH = QK_KB_2 };
 
 // Gesture slots; each matches a column in the gesture row of vial.json
 enum {
@@ -67,6 +68,12 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         if (record->event.pressed) {
             tp_rot = (tp_rot + (keycode == TP_ROT ? 1 : 3)) & 3;
             tp_rot_save();
+        }
+        return false;
+    }
+    if (keycode == TYPE_10TH) {
+        if (record->event.pressed) {
+            SEND_STRING("10th");
         }
         return false;
     }
