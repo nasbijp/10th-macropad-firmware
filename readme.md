@@ -60,32 +60,46 @@ nasbi で追加したファイルは次のとおり。上流から変更した�
 
 ## ビルド
 
-Python の依存パッケージは pipenv で管理する。ツールチェーンには [qmk_toolchains](https://github.com/qmk/qmk_toolchains) の macOS ARM64 版を使い、リポジトリ直下の `qmk_toolchains_macosARM64/` に展開する。このディレクトリは `.gitignore` で除外している。
+pipenv で Python の依存パッケージを入れ、`make` でビルドする。macOS（ARM64）と Ubuntu 24.04（x86_64）でビルドできることを確認している。
 
-`.env` はツールチェーンの場所を `QMK_DISTRIB_DIR` に設定し、その `bin` を `PATH` に追加する。`pipenv run` は `.env` を自動で読み込む。
+### 1. clone
 
-`.env` はツールチェーンの場所を `${PWD}` を基準に書いている。そのため、次のコマンドはリポジトリ直下で実行する。
+```sh
+git clone --recurse-submodules https://github.com/nasbijp/10th-macropad-firmware.git
+cd 10th-macropad-firmware
+```
+
+### 2. ツールチェーンを入れる
+
+ツールチェーン（`arm-none-eabi-gcc` など）は、`PATH` から使えれば入れ方を問わない。たとえば次の方法で入れられる。
+
+- Debian 系（Debian、Ubuntu など）: ディストリビューションのパッケージを使う。Debian では stable（trixie）と oldstable（bookworm）に 3 つとも揃っている。次のコマンドで入る。
+
+  ```sh
+  sudo apt install gcc-arm-none-eabi libnewlib-arm-none-eabi binutils-arm-none-eabi
+  ```
+
+- macOS（ARM64）: [qmk_toolchains](https://github.com/qmk/qmk_toolchains) の macOS ARM64 版を、リポジトリ直下の `qmk_toolchains_macosARM64/` に展開する。自分で `PATH` に入れなくても、`.env` がこのディレクトリの `bin` を `PATH` に追加する。このディレクトリは `.gitignore` で除外している。
+
+`.env` は、どの場合もそのままでよい。`qmk_toolchains_macosARM64/` が無いと `PATH` の先頭に存在しないディレクトリが入るが、そこにコマンドが無いので元の `PATH` から見つかる。`.env` を読み込ませたくない場合は、`PIPENV_DONT_LOAD_ENV=1` を付けて `pipenv run` を実行する。
+
+### 3. Python の依存パッケージを入れる
+
+次のコマンドで依存パッケージを入れる。
 
 ```sh
 pipenv install
+```
+
+### 4. ビルドする
+
+リポジトリ直下で次のコマンドを実行する。
+
+```sh
 pipenv run make nasbi:vial
 ```
 
 ビルドが成功すると、リポジトリ直下に `nasbi_vial.uf2` ができる。RP2040 をブートローダーモードで接続して書き込む。
-
-### ツールチェーンを別の場所に入れている場合
-
-`arm-none-eabi-gcc` などがすでに `PATH` から使えるなら、ツールチェーンをリポジトリ直下に置かなくてもビルドできる。`.env` はそのままでよい。
-
-`.env` を読み込ませたくない場合は、`PIPENV_DONT_LOAD_ENV=1` を付けて `pipenv run` を実行する。
-
-## 上流との同期
-
-上流は `upstream` リモート（`https://github.com/vial-kb/vial-qmk`）の `vial` ブランチである。nasbi での変更は次のコマンドで確認できる。
-
-```sh
-git log upstream/vial..HEAD
-```
 
 ## ライセンス
 
