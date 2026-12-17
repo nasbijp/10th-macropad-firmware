@@ -1,7 +1,7 @@
 {
-	"name": "Mini Assistant BOard",
-	"vendorId": "0xFEED",
-	"productId": "0x0000",
+	"name": "nasbi 10th macropad",
+	"vendorId": "0x6E62",
+	"productId": "0x0001",
 	"matrix": {
 		"rows": 2,
 		"cols": 6

@@ -1,7 +1,7 @@
 {
-	"manufacturer": "nasbi_jp",
-	"keyboard_name": "pj_nasbi_10th",
-	"maintainer": "nasbi_jp",
+	"manufacturer": "nasbi Inc.",
+	"keyboard_name": "nasbi 10th macropad",
+	"maintainer": "nasbi Inc.",
 	"bootloader": "rp2040",
 	"features": {
 		"bootmagic": true,
@@ -17,11 +17,11 @@
 		]
 	},
 	"processor": "RP2040",
-	"url": "https://example.com",
+	"url": "https://nasbi.jp/",
 	"usb": {
-		"device_version": "0.0.1",
-		"pid": "0x0000",
-		"vid": "0xFEED"
+		"device_version": "3.0.0",
+		"pid": "0x0001",
+		"vid": "0x6E62"
 	},
 	"layouts": {
 		"LAYOUT": {
